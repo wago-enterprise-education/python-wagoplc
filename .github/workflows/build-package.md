@@ -68,7 +68,7 @@ dist/python-wagoplc-<version>.tar.gz
 When creating a GitHub release:
 
 1. Go to Releases and create a new release.
-2. Set tag and release title.
+2. Set tag and release title (the title is the tag name, e.g. `v0.2.6`).
 3. Publish the release.
 4. Workflow builds package files and uploads them as release assets.
 

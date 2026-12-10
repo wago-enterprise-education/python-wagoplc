@@ -10,7 +10,7 @@ The workflow:
 
 1. Extracts the version from branch name `release/vX.Y.Z`.
 2. Extracts release notes for that version from `CHANGELOG.md`.
-3. Creates release tag `vX.Y.Z` targeting `main`.
+3. Creates release tag `vX.Y.Z` targeting `main`; the release title is the tag name (`vX.Y.Z`).
 4. Calls `build-package.yml` via `workflow_call` with the created tag.
 5. After successful completion, `publish-pypi.yml` is triggered via `workflow_run`.
 

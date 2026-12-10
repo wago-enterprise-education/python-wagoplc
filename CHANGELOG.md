@@ -24,6 +24,10 @@ All changes should be categorized into one of the following types. These are H3 
 
 - CVE-2026-4539: Pygments has Regular Expression Denial of Service (ReDoS) due to Inefficient Regex for GUID Matching
 
+### Changed
+
+- GitHub release title is now the tag name (e.g. `v0.1.2`)
+
 ## [0.1.1] - 2026-08-06
 
 ### Changed

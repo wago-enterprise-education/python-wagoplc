@@ -89,7 +89,7 @@ jobs:
           # Check if we found any content
           if [ ! -s "$RELEASE_NOTES_FILE" ]; then
             echo "Warning: No changelog content found for version $VERSION"
-            echo "## Release $VERSION" > "$RELEASE_NOTES_FILE"
+            echo "## ${{ steps.version.outputs.tag }}" > "$RELEASE_NOTES_FILE"
             echo "" >> "$RELEASE_NOTES_FILE"
             echo "For detailed changes, please see the [CHANGELOG.md](CHANGELOG.md)." >> "$RELEASE_NOTES_FILE"
           fi
@@ -109,7 +109,7 @@ jobs:
           echo "Creating release $TAG..."
           
           gh release create "$TAG" \
-            --title "Release $VERSION" \
+            --title "$TAG" \
             --notes-file "$RELEASE_NOTES_FILE" \
             --target main
           
