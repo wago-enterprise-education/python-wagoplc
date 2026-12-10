@@ -18,6 +18,12 @@ All changes should be categorized into one of the following types. These are H3 
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-MM-dd
+
+### Fixed
+
+- CVE-2026-4539: Pygments has Regular Expression Denial of Service (ReDoS) due to Inefficient Regex for GUID Matching
+
 ## [0.1.1] - 2026-08-06
 
 ### Changed
