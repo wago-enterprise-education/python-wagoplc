@@ -1,6 +1,6 @@
 # wagoplc: A Python Library for WAGO PLCs
 
-[![Docs](https://github.com/wago-enterprise-education/python-wagoplc/actions/workflows/docs-deploy-dev.yml/badge.svg)](https://github.com/wago-enterprise-education/python-wagoplc/actions/workflows/docs-deploy-dev.yml)
+[![Docs](https://github.com/wago-enterprise-education/python-wagoplc/actions/workflows/docs-deploy.yml/badge.svg)](https://github.com/wago-enterprise-education/python-wagoplc/actions/workflows/docs-deploy.yml)
 
 [![Run Unittests](https://github.com/wago-enterprise-education/python-wagoplc/actions/workflows/run-tests.yml/badge.svg)](https://github.com/wago-enterprise-education/python-wagoplc/actions/workflows/run-tests.yml)
 

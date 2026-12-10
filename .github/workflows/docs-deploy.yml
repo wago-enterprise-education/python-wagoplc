@@ -1,0 +1,74 @@
+name: "Docs: Deploy documentation"
+run-name: "Docs: ${{ inputs.tag_name || format('dev ({0})', github.ref_name) }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag (e.g. v1.2.3); leave empty for a dev preview of the selected branch"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  deploy-docs:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: docs-gh-pages
+      cancel-in-progress: false
+      queue: max
+
+    steps:
+      - name: Determine documentation source
+        id: source
+        env:
+          RELEASE_TAG: ${{ inputs.tag_name }}
+        run: |
+          if [[ -n "$RELEASE_TAG" ]]; then
+            if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error::Release tag must use the format vX.Y.Z"
+              exit 1
+            fi
+            echo "ref=refs/tags/$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.source.outputs.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v2
+        with:
+          version: "latest"
+
+      - name: Install dependencies
+        run: uv sync --frozen --group docs
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Deploy dev docs with mike
+        if: inputs.tag_name == ''
+        run: uv run mike deploy --push dev
+
+      - name: Deploy release docs with mike
+        if: inputs.tag_name != ''
+        env:
+          RELEASE_TAG: ${{ inputs.tag_name }}
+        run: |
+          uv run mike deploy --push --update-aliases "$RELEASE_TAG" latest
+          uv run mike set-default --push latest

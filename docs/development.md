@@ -76,8 +76,10 @@ Documentation versions are managed with [mike](https://github.com/jimporter/mike
 
 #### Automated Workflow
 
-- **Dev docs**: Deployed as the `dev` version on every push to `main` that touches `docs/`, `src/`, or `mkdocs.yml` (`docs-deploy-dev.yml`)
-- **Release docs**: Deployed as a new version and updated as `latest` whenever a GitHub Release is created (`create-github-release.yml`)
+- **Dev preview**: Start **Docs: Deploy documentation** manually in GitHub Actions, select a feature branch and leave `tag_name` empty, or run `gh workflow run docs-deploy.yml --ref feature/branch-name`. The workflow must first exist on the default branch and also be present on the selected branch. Each run replaces the public `dev` preview without changing release versions or `latest`; pushes do not deploy documentation.
+- **Release docs**: When a `release/v*` pull request is merged into `main`, `create-github-release.yml` creates the release and dispatches `docs-deploy.yml` with its tag. This standalone workflow builds documentation from that exact tag and deploys it under `vX.Y.Z`. It updates `latest` and sets it as the site's default version. Separately created GitHub releases do not trigger this deployment.
+
+Both deployment modes have their own runs in the documentation workflow, which the README documentation badge tracks. The release workflow does not wait for documentation completion; check the documentation workflow for build and deployment failures.
 
 ---
 

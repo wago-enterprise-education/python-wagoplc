@@ -12,7 +12,7 @@ The workflow:
 2. Extracts release notes for that version from `CHANGELOG.md`.
 3. Creates release tag `vX.Y.Z` targeting `main`; the release title is the tag name (`vX.Y.Z`).
 4. Calls `build-package.yml` via `workflow_call` with the created tag.
-5. Deploys versioned documentation for `X.Y` with [mike](https://github.com/jimporter/mike) and updates the `latest` alias.
+5. Dispatches `docs-deploy.yml` as a standalone workflow run with the created release tag. That workflow checks out the tag, deploys documentation under `vX.Y.Z`, updates `latest` and sets it as the site's default version.
 6. After successful completion, `publish-pypi.yml` is triggered via `workflow_run`.
 
 The called build workflow then builds and uploads package files to that release.
@@ -23,6 +23,10 @@ This workflow runs on pull request close events to `main` and continues only if:
 
 - Pull request is merged.
 - Source branch starts with `release/v`.
+
+The documentation dispatch job runs only after release creation succeeds. It uses `workflow_dispatch`, which can start a new workflow with `GITHUB_TOKEN`, instead of relying on a new `release` event. Separately created GitHub releases do not trigger this deployment.
+
+Documentation runs independently: dispatch failures fail this workflow, but later documentation build or deployment failures are reported in `docs-deploy.yml` and its README badge. This workflow does not wait for documentation completion, so documentation failures no longer block its successful completion or downstream publishing.
 
 ## Version Detection
 
@@ -36,6 +40,9 @@ Detected values:
 
 - Version: `1.2.3`
 - Tag: `v1.2.3`
+- Documentation directory and dropdown version: `v1.2.3`
+
+Existing documentation versions are retained. New patch releases get their own full-version directory instead of overwriting a shared `X.Y` directory.
 
 ## CHANGELOG Extraction
 
@@ -53,8 +60,9 @@ Extraction behavior:
 
 ## Required Permissions
 
-- `contents: write` (create release, push `gh-pages` docs)
+- `contents: write` (create release)
 - `pull-requests: read` (read PR metadata)
+- `actions: write` in the documentation dispatch job (start `docs-deploy.yml`)
 
 ## Troubleshooting
 
@@ -79,4 +87,4 @@ Extraction behavior:
 - Previous: [start-release-branch.md](start-release-branch.md)
 - Next: [build-package.md](build-package.md)
 - Then: [publish-pypi.md](publish-pypi.md)
-- Also triggers: [docs-deploy-dev.md](docs-deploy-dev.md) (documentation deploy job)
+- Documentation: [docs-deploy.md](docs-deploy.md) (standalone release deployment and manual dev previews)

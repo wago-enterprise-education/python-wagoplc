@@ -2,7 +2,7 @@ site_name: Python WAGO PLC Library
 site_description: A Python programming library for WAGO PLCs.
 site_url: https://wago-enterprise-education.github.io/python-wagoplc/
 repo_url: https://github.com/wago-enterprise-education/python-wagoplc
-repo_name: wago-enterprise-education/python-wagoplc
+repo_name: python-wagoplc
 docs_dir: docs
 edit_uri: edit/main/docs/
 
