@@ -87,7 +87,7 @@ Covered scenarios:
 
 ### Runtime requirements
 
-- Python `>=3.8`
+- Python `>=3.10`
 
 ### Development/test dependencies
 

@@ -11,7 +11,7 @@ This guide walks through the shortest path from installation to a first running 
 
 ## Before you begin
 
-- Python 3.8 or newer is required.
+- Python 3.10 or newer is required.
 - You need a supported WAGO controller such as the `751-9301` or `751-9401`.
 - The [VS Code Extension WAGO CC100](https://marketplace.visualstudio.com/items?itemName=WAGO-education.vscode-wago-cc100) can help with deployment and configuration generation on supported devices.
 

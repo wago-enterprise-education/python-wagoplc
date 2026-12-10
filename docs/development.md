@@ -58,7 +58,7 @@ Refer to this file for how to format your entry.
 We use [`ruff`](https://docs.astral.sh/ruff/) for linting. Before you commit, run the checks with#:
 
 ```bash
-ruff check --target-version py38
+ruff check
 ```
 
 ### API Reference with lazydocs

@@ -42,7 +42,7 @@ Python WAGO PLC Library is a Python interface for interacting with WAGO PLCs (*P
 
 ## Installation
 
-Python 3.8+ is required.
+Python 3.10+ is required.
 
 ```bash
 pip install python-wagoplc
