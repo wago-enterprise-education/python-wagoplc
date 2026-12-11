@@ -18,6 +18,18 @@ All changes should be categorized into one of the following types. These are H3 
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-11
+
+### Fixed
+
+- CVE-2026-4539: Pygments has Regular Expression Denial of Service (ReDoS) due to Inefficient Regex for GUID Matching
+
+### Changed
+
+- GitHub release title is now the tag name (e.g. `v0.1.2`)
+- Drop Python 3.8 and 3.9 support; require Python 3.10 or newer.
+- Use MkDocs and mike for documentation generation and versioning with material theme
+
 ## [0.1.1] - 2026-08-06
 
 ### Changed

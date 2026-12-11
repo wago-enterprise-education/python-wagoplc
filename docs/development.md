@@ -58,27 +58,28 @@ Refer to this file for how to format your entry.
 We use [`ruff`](https://docs.astral.sh/ruff/) for linting. Before you commit, run the checks with#:
 
 ```bash
-ruff check --target-version py38
+ruff check
 ```
 
-### API Reference with lazydocs
+### Documentation with MkDocs
 
-The API reference is generated from Python docstrings using [lazydocs](https://github.com/ml-tooling/lazydocs). See the [API reference](api/api-reference.md) for the generated docs.
+The documentation site, including the API reference, is built with [MkDocs](https://www.mkdocs.org/) and [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/). API pages are rendered directly from Python docstrings using [mkdocstrings](https://mkdocstrings.github.io/); there is no generated Markdown to commit.
 
-To generate locally:
+To preview the documentation locally:
 
 ```bash
 uv sync --group docs
-uv run lazydocs \
-  --output-path docs/api \
-  --overview-file api-reference.md \
-  --src-base-url "https://github.com/wago-enterprise-education/python-wagoplc/tree/main" \
-  src/wagoplc
+uv run mkdocs serve
 ```
+
+Documentation versions are managed with [mike](https://github.com/jimporter/mike) and published to the `gh-pages` branch.
 
 #### Automated Workflow
 
-- **lazydocs generation**: Triggered on push to all branches except `main` when `src/` or `pyproject.toml` changes; artifacts available in workflow runs via `generate-lazydocs.yml`
+- **Dev preview**: Start **Docs: Deploy documentation** manually in GitHub Actions, select a feature branch and leave `tag_name` empty, or run `gh workflow run docs-deploy.yml --ref feature/branch-name`. The workflow must first exist on the default branch and also be present on the selected branch. Each run replaces the public `dev` preview without changing release versions or `latest`; pushes do not deploy documentation.
+- **Release docs**: When a `release/v*` pull request is merged into `main`, `create-github-release.yml` creates the release and dispatches `docs-deploy.yml` with its tag. This standalone workflow builds documentation from that exact tag and deploys it under `vX.Y.Z`. It updates `latest` and sets it as the site's default version. Separately created GitHub releases do not trigger this deployment.
+
+Both deployment modes have their own runs in the documentation workflow, which the README documentation badge tracks. The release workflow does not wait for documentation completion; check the documentation workflow for build and deployment failures.
 
 ---
 
