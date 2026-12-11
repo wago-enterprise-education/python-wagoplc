@@ -34,6 +34,13 @@ extra_css:
 extra:
   version:
     provider: mike
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/wago-enterprise-education
+      name: GitHub Repository
+    - icon: simple/pypi
+      link: https://pypi.org/user/wago-edu/
+      name: PyPI Paket
 
 markdown_extensions:
   - admonition
