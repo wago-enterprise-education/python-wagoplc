@@ -907,7 +907,7 @@ wheels = [
 
 [[package]]
 name = "wagoplc"
-version = "0.1.2.dev0"
+version = "0.1.2"
 source = { editable = "." }
 dependencies = [
     { name = "pyyaml" },
