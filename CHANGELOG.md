@@ -18,7 +18,7 @@ All changes should be categorized into one of the following types. These are H3 
 
 ## [Unreleased]
 
-## [0.1.2] - 2026-MM-dd
+## [0.1.2] - 2026-12-11
 
 ### Fixed
 
