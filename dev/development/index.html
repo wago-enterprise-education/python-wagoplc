@@ -207,7 +207,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    wago-enterprise-education/python-wagoplc
+    python-wagoplc
   </div>
 </a>
       </div>
@@ -252,7 +252,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    wago-enterprise-education/python-wagoplc
+    python-wagoplc
   </div>
 </a>
     </div>
@@ -1185,7 +1185,7 @@ of this library.</p>
 Refer to this file for how to format your entry.</p>
 <h3 id="code-linting">Code linting<a class="headerlink" href="#code-linting" title="Permanent link">&para;</a></h3>
 <p>We use <a href="https://docs.astral.sh/ruff/"><code>ruff</code></a> for linting. Before you commit, run the checks with#:</p>
-<div class="highlight"><pre><span></span><code>ruff<span class="w"> </span>check<span class="w"> </span>--target-version<span class="w"> </span>py38
+<div class="highlight"><pre><span></span><code>ruff<span class="w"> </span>check
 </code></pre></div>
 <h3 id="documentation-with-mkdocs">Documentation with MkDocs<a class="headerlink" href="#documentation-with-mkdocs" title="Permanent link">&para;</a></h3>
 <p>The documentation site, including the API reference, is built with <a href="https://www.mkdocs.org/">MkDocs</a> and <a href="https://squidfunk.github.io/mkdocs-material/">Material for MkDocs</a>. API pages are rendered directly from Python docstrings using <a href="https://mkdocstrings.github.io/">mkdocstrings</a>; there is no generated Markdown to commit.</p>
@@ -1196,9 +1196,10 @@ uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </sp
 <p>Documentation versions are managed with <a href="https://github.com/jimporter/mike">mike</a> and published to the <code>gh-pages</code> branch.</p>
 <h4 id="automated-workflow">Automated Workflow<a class="headerlink" href="#automated-workflow" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Dev docs</strong>: Deployed as the <code>dev</code> version on every push to <code>main</code> that touches <code>docs/</code>, <code>src/</code>, or <code>mkdocs.yml</code> (<code>docs-deploy-dev.yml</code>)</li>
-<li><strong>Release docs</strong>: Deployed as a new version and updated as <code>latest</code> whenever a GitHub Release is created (<code>create-github-release.yml</code>)</li>
+<li><strong>Dev preview</strong>: Start <strong>Docs: Deploy documentation</strong> manually in GitHub Actions, select a feature branch and leave <code>tag_name</code> empty, or run <code>gh workflow run docs-deploy.yml --ref feature/branch-name</code>. The workflow must first exist on the default branch and also be present on the selected branch. Each run replaces the public <code>dev</code> preview without changing release versions or <code>latest</code>; pushes do not deploy documentation.</li>
+<li><strong>Release docs</strong>: When a <code>release/v*</code> pull request is merged into <code>main</code>, <code>create-github-release.yml</code> creates the release and dispatches <code>docs-deploy.yml</code> with its tag. This standalone workflow builds documentation from that exact tag and deploys it under <code>vX.Y.Z</code>. It updates <code>latest</code> and sets it as the site's default version. Separately created GitHub releases do not trigger this deployment.</li>
 </ul>
+<p>Both deployment modes have their own runs in the documentation workflow, which the README documentation badge tracks. The release workflow does not wait for documentation completion; check the documentation workflow for build and deployment failures.</p>
 <hr />
 <p>Previous: <a href="../api/api-reference/">API Reference</a></p>
 <p>Next: <a href="../internals/">Internals</a></p>
