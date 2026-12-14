@@ -89,7 +89,7 @@ jobs:
           # Check if we found any content
           if [ ! -s "$RELEASE_NOTES_FILE" ]; then
             echo "Warning: No changelog content found for version $VERSION"
-            echo "## Release $VERSION" > "$RELEASE_NOTES_FILE"
+            echo "## ${{ steps.version.outputs.tag }}" > "$RELEASE_NOTES_FILE"
             echo "" >> "$RELEASE_NOTES_FILE"
             echo "For detailed changes, please see the [CHANGELOG.md](CHANGELOG.md)." >> "$RELEASE_NOTES_FILE"
           fi
@@ -109,7 +109,7 @@ jobs:
           echo "Creating release $TAG..."
           
           gh release create "$TAG" \
-            --title "Release $VERSION" \
+            --title "$TAG" \
             --notes-file "$RELEASE_NOTES_FILE" \
             --target main
           
@@ -131,3 +131,21 @@ jobs:
     with:
       tag_name: ${{ needs.create-release.outputs.tag }}
     secrets: inherit
+
+  dispatch-docs:
+    needs: create-release
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Start documentation workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ needs.create-release.outputs.tag }}
+          WORKFLOW_REF: ${{ github.event.repository.default_branch }}
+        run: |
+          gh workflow run docs-deploy.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$WORKFLOW_REF" \
+            --field "tag_name=$RELEASE_TAG"

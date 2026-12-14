@@ -1,17 +1,10 @@
----
-layout: page
-title: Python WAGO PLC Library - Getting Started
-lang: en
-lang-ref: getting-started
----
-
-## Getting Started
+# Getting Started
 
 This guide walks through the shortest path from installation to a first running PLC application. It covers the minimum project structure, the required configuration file, a first cyclic task, and the two ways to configure an application.
 
 ## Before you begin
 
-- Python 3.8 or newer is required.
+- Python 3.10 or newer is required.
 - You need a supported WAGO controller such as the `751-9301` or `751-9401`.
 - The [VS Code Extension WAGO CC100](https://marketplace.visualstudio.com/items?itemName=WAGO-education.vscode-wago-cc100) can help with deployment and configuration generation on supported devices.
 

@@ -1,6 +1,6 @@
 # wagoplc: A Python Library for WAGO PLCs
 
-[![Docs: Generate API Markdown with lazydocs](https://github.com/wago-enterprise-education/python-wagoplc/actions/workflows/generate-lazydocs.yml/badge.svg)](https://github.com/wago-enterprise-education/python-wagoplc/actions/workflows/generate-lazydocs.yml)
+[![Docs](https://github.com/wago-enterprise-education/python-wagoplc/actions/workflows/docs-deploy.yml/badge.svg)](https://github.com/wago-enterprise-education/python-wagoplc/actions/workflows/docs-deploy.yml)
 
 [![Run Unittests](https://github.com/wago-enterprise-education/python-wagoplc/actions/workflows/run-tests.yml/badge.svg)](https://github.com/wago-enterprise-education/python-wagoplc/actions/workflows/run-tests.yml)
 
@@ -42,7 +42,7 @@ Python WAGO PLC Library is a Python interface for interacting with WAGO PLCs (*P
 
 ## Installation
 
-Python 3.8+ is required.
+Python 3.10+ is required.
 
 ```bash
 pip install python-wagoplc
@@ -269,11 +269,11 @@ The WAGO CC100 VS Code extension can generate the controller config layout for s
 
 ## Documentation
 
-The official documentation is hosted on [GitHub Pages](https://wago-enterprise-education.github.io/python-wagoplc/)
+The official documentation is hosted on [GitHub Pages](https://wago-enterprise-education.github.io/python-wagoplc/).
 
 ## Getting Help
 
-For usage questions, the best place to go are the [GitHub Issues](https://github.com/wago-enterprise-education/python-wagoplc/issues)
+For usage questions, the best place to go are the [GitHub Issues](https://github.com/wago-enterprise-education/python-wagoplc/issues).
 
 ## Development
 
@@ -285,11 +285,11 @@ cd python-wagoplc
 uv sync
 ```
 
-Useful follow-up commands:
+To run the unit tests and the `ruff` linter:
 
 ```bash
-pytest
-uv run ruff check .
+python -m unittest discover -s tests
+ruff check .
 ```
 
 ## License
