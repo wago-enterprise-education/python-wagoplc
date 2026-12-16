@@ -11,16 +11,29 @@ ensure all parameters are present.
 
 from __future__ import annotations
 
-from schema import And, Or, Schema, SchemaError, Regex
 import importlib
 import logging
 import os
 import sys
+
 import yaml
+from schema import And, Or, Regex, Schema, SchemaError
 
 from wagoplc.cc100 import CC100_9301, CC100_9401, CC100_9403
-from wagoplc.controller import DI, DO, AI, AO, NI, PT, DIO, AIO, IO, Controller, IOHandler
-from wagoplc.constants import YAML_CONFIG, INPUT, OUTPUT, LOG_FILE
+from wagoplc.constants import INPUT, LOG_FILE, OUTPUT, YAML_CONFIG
+from wagoplc.controller import (
+    AI,
+    AIO,
+    AO,
+    DI,
+    DIO,
+    DO,
+    IO,
+    NI,
+    PT,
+    Controller,
+    IOHandler,
+)
 from wagoplc.exceptions import InvalidConfigError
 from wagoplc.tasks import Task
 

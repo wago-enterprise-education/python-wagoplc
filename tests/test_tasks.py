@@ -1,8 +1,9 @@
-from unittest.mock import Mock
 import unittest
+from unittest.mock import Mock
 
 from wagoplc.controller import DI, DO, IOHandler
 from wagoplc.tasks import Task
+
 
 class Test_Task(unittest.TestCase):
     @classmethod

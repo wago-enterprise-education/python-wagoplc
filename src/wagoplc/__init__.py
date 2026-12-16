@@ -6,20 +6,20 @@ from __future__ import annotations
 
 import sys
 
+from wagoplc import read_config
 from wagoplc.constants import SCRIPT_PATH
+from wagoplc.controller import AI as AI
+from wagoplc.controller import AIO as AIO
+from wagoplc.controller import AO as AO
+
 # All usable interfaces
-from wagoplc.controller import (
-    DI as DI,
-    DO as DO,
-    AI as AI,
-    AO as AO,
-    NI as NI,
-    PT as PT,
-    DIO as DIO,
-    AIO as AIO
-)
-import wagoplc.read_config as read_config
-from wagoplc.tasks import Task, Scheduler
+from wagoplc.controller import DI as DI
+from wagoplc.controller import DIO as DIO
+from wagoplc.controller import DO as DO
+from wagoplc.controller import NI as NI
+from wagoplc.controller import PT as PT
+from wagoplc.tasks import Scheduler, Task
+
 
 def main(task: Task | None = None, **script_vars):
     """Main entry point to invoke the scheduler.

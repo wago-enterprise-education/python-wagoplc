@@ -1,12 +1,14 @@
 import os
 import unittest
+from unittest.mock import Mock, patch
+
 import yaml
-from unittest.mock import patch, Mock
 
 from wagoplc.controller import DI
 from wagoplc.exceptions import InvalidConfigError
 from wagoplc.fb import TON
 from wagoplc.read_config import read_config
+
 
 def mock_get_controller(controller_id: str):
     return controller_id

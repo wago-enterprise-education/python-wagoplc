@@ -7,16 +7,15 @@ This module holds the classes responsible for task management.
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from typing import Any
-
+import heapq
 import logging
 import signal
 import time
-import heapq
+from collections.abc import Callable
+from typing import Any
 
 from wagoplc.constants import LOG_FILE
-from wagoplc.controller import IO, IOHandler, Controller
+from wagoplc.controller import IO, Controller, IOHandler
 from wagoplc.exceptions import NotDefinedError, WatchdogTimeoutError
 
 logger = logging.getLogger(__name__)
@@ -33,16 +32,14 @@ def stop_handler(signum, frame):
         logger.debug("Caught runtime signal, saving stop time")
         global stop_time
         stop_time = time.time() + 0.0001
-        return
 
 # Get stop duration and update running timers before resuming
 def cont_handler(signum, frame):
         logger.debug("Resuming")
-        global stop_time, stop_duration, task
+        global stop_time, stop_duration, task #noqa: PLW0602
         if task is not None:
             stop_duration = time.time() - stop_time
             task.iohandler.update_timers(stop_duration)
-        return
 signal.signal(signal.SIGUSR1, stop_handler)
 signal.signal(signal.SIGCONT, cont_handler)
 
@@ -88,7 +85,7 @@ class Task:
         elif watchdog_ms > 400000:
             watchdog_ms = 400000
 
-        if sensitivity not in range(0, 11):
+        if sensitivity not in range(11):
             raise ValueError("sensitivity must be between 0 and 10.")
         self.sensitivity = sensitivity
 
@@ -99,7 +96,7 @@ class Task:
 
         self.next_run: float = time.time()
     
-    def __lt__(self, other: "Task") -> bool:
+    def __lt__(self, other: "Task") -> bool: #noqa: UP037
             return self.priority < other.priority
 
     def __str__(self) -> str:
@@ -125,7 +122,7 @@ class Scheduler:
 
     def run_tasks(self):
         """Scheduler to run all tasks in cycles."""
-        global stop_time, stop_duration, task
+        global stop_time, stop_duration, task #noqa: PLW0602
         try:
             if not self.tasks:
                 return
@@ -170,8 +167,6 @@ class Scheduler:
                     task.next_run = time.time() + (task.cycle_ms / 1000.0)
 
                 time.sleep(0.0005)
-        except Exception:
-            raise
         finally:
             self.plc_obj.reset()
 

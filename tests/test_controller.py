@@ -1,10 +1,10 @@
 import unittest
-
 from unittest.mock import Mock
-from wagoplc.controller import IOHandler
-from wagoplc.controller import DI, AI, DO
+
+from wagoplc.controller import AI, DI, DO, IOHandler
 from wagoplc.exceptions import NotDefinedError
 from wagoplc.tasks import Task
+
 
 class DummyController:
     def read_inputs(self):
