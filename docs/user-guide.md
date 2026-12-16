@@ -5,12 +5,12 @@ This guide provides you with general information and practical examples to work 
 
 ## How application execution works
 
-When you start a project with `python main.py`, the library reads `controller.yaml`, combines that configuration with any optional `Tasks` object from the script, selects the controller implementation from `itemNumber`, and starts the task scheduler.
+When you start a project with `python main.py`, the library reads `controller.yaml`, combines that configuration with any optional `Task` object and variables from the script, selects the controller implementation from `itemNumber`, and starts the task scheduler.
 
 From a user perspective, the runtime flow is usually:
 
 1. Define controller information and optional mapping in `controller.yaml`.
-2. Define task logic in Python, either with `Tasks` decorators or as plain task functions referenced from YAML.
+2. Define task logic in Python, either with `Task` objects or as plain task functions referenced from YAML.
 3. Start the application with `main()`.
 4. Let the scheduler execute cyclic tasks, update state variables, and write the output image back to the controller.
 
@@ -62,7 +62,7 @@ For how to define the variables, see the examples below.
 Three concepts shape most applications built with this library:
 
 - `controller.yaml`: declares the controller model and can also hold I/O mapping, variables, and task metadata.
-- `Tasks` and `Task`: collect setup state and describe the cyclic units of work that should run on the controller.
+- `Task`: collect setup state and describe the cyclic units of work that should run on the controller.
 - `Scheduler`: executes the registered tasks according to cycle time, priority, and watchdog settings.
 
 If you need implementation-level details about how these modules interact internally, see [Internals](internals.md).
@@ -77,38 +77,22 @@ The following steps show how to create the program for this plant using the WAGO
 #### `main.py`
 
 This script is the centerpiece of the PLC application, written by the programmer. It is directly invoked by the runtime. Thus, it must contain a call to the library's main function.
-Initially, you'll want to define a few variables for later use. To access controller I/O, you can use wrapper classes. Example using an object of the `wagoplc.tasks.Tasks` class for collection of variables and tasks:
+Initially, you'll want to define a few variables for later use. To access controller I/O, you can use wrapper classes. Example using script-first configuration:
 
 ```python
-from wagoplc import main, Tasks, DI, AO
+from wagoplc import main, DI, AO
 from wagoplc.fb import CTUD
 
-tasks = Tasks()
-
-@tasks.setup
-def setup():
-    # Bind variable light_barrier_in to digital output 1
-    light_barrier_in = DI(1)
-    light_barrier_out = DI(2)
-    motor = AO(1)
-    # up-counter function block as per IEC 61131-3
-    bottle_counter = CTUD(pv=150)
-
-    return locals()
+# Bind variable light_barrier_in to digital output 1
+light_barrier_in = DI(1)
+light_barrier_out = DI(2)
+motor = AO(1)
+# up-counter function block as per IEC 61131-3
+bottle_counter = CTUD(pv=150)
 ```
-
-The `return locals()` statement creates a dictionary of variable names and values and returns it.
-It is collected by the setup decorator and saved in the `Tasks` object.
-
-Now, you write the actual program as a Python function, which represents a PLC task.
-Task-related settings like the name and cycle time can be defined via another decorator:
+Now, you write the actual program as a Python function, which represents a PLC task:
 
 ```python
-@tasks.register(
-        name = "bottle buffer",
-        # Cycle time of 5ms
-        cycle_ms = 5
-)
 def bottle_buffer(light_barrier_in, light_barrier_out, bottle_counter: CTUD):
     # count up/down if a rising edge of the input variable is registered
     bottle_counter(cu=light_barrier_in, cd=light_barrier_out)
@@ -124,6 +108,40 @@ def bottle_buffer(light_barrier_in, light_barrier_out, bottle_counter: CTUD):
 ```
 
 In the output image, the `motor` variable is mapped to an analog output and its value is written after every cycle, while the `bottle_counter` is considered a state variable. It is passed into the task function unchanged before the next cycle and therefore needs to be defined as a parameter.
+
+Lastly, you invoke the `main()` entry point in order to pass the task and its variables to the scheduler:
+
+```python
+if __name__ == "__main__":
+    main(
+        Task(name = "bottle buffer",
+            # Cycle time of 5 ms
+            cycle_ms = 5
+        ),
+        **locals()
+    )
+```
+
+The `__name__ == "__main__"` condition ensures that this function only executes when the script is run directly. This is required so that
+the setup logic can import task functions from `main.py`.
+
+The `main()` function takes an instance of the `Task` class and an unlimited number of positional arguments as parameters.
+The latter are interpreted as variables. In addition to the name and cycle time, you can define a few more settings in the `Task` constructor.
+Refer to the [API documentation](api/tasks.md#class-task) for more information.
+The `**locals()` statement takes care that all local variables get passed into the function. You could also do the following:
+
+```python
+main(
+    Task(name = "bottle buffer",
+        cycle_ms = 5
+    ),
+    light_barrier_in = DI(1),
+    light_barrier_out = DI(2),
+    ...
+)
+```
+
+That way, you wouldn't need to define the variables in the first place.
 
 #### `controller.yaml`
 
@@ -155,7 +173,7 @@ tasks:
     # Script entry point
     entry: main.bottle_buffer
     # Cycle time
-    cycle_ms: 10
+    cycle_ms: 5
     priority:
     sensitivity:
     watchdog_ms:

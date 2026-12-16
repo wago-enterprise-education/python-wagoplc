@@ -5,10 +5,9 @@ Generic superclass for the older CC100 generation.
 from __future__ import annotations
 
 import logging
-import os
 
 from wagoplc.constants import LOG_FILE
-from wagoplc.controller import Controller, IO, DI, DO, AI, AO, PT
+from wagoplc.controller import AI, AO, DI, DO, IO, PT, Controller
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(
@@ -82,7 +81,7 @@ class CC100_v1(Controller):
 
     def init_fds(self):
         """Get system file descriptors for the CC100 v1."""
-        self._read_fds = {path: open(path, "r") for path in self.get_read_paths()}
+        self._read_fds = {path: open(path, "r") for path in self.get_read_paths()} #noqa: SIM115
         # Read digital output file initially and add it to the input image.
         # The value is updated after every write, the file is kept open
         # in write mode.  Otherwise, it would be necessary to use update file mode
@@ -90,7 +89,7 @@ class CC100_v1(Controller):
         for path in self.get_read_once_paths():
             with open(path, "r") as f:
                 self.input_data[path] = f.read()
-        self._write_fds = {path: open(path, "w") for path in self.get_write_paths()}
+        self._write_fds = {path: open(path, "w") for path in self.get_write_paths()} #noqa: SIM115
 
     def analogWrite(self, output: int, voltage: int, module: str) -> bool:
         """Switch the output to the specified voltage.

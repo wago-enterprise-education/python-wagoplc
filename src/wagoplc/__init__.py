@@ -1,44 +1,33 @@
-"""The wagoplc library.
-
-Packages:
-
-* cc100: all functionality specific to the CC100 controller
-
-Modules:
-
-* constants: all top-level constants
-* controller: controller superclass and I/O classes
-* exceptions: all library exceptions
-* fb: standard library function blocks
-* read_config: read the configuration file
-* tasks: task management for all controllers
+"""
+The wagoplc library.
 """
 
 from __future__ import annotations
 
 import sys
 
+from wagoplc import read_config
 from wagoplc.constants import SCRIPT_PATH
-# All usable interfaces
-from wagoplc.controller import (
-    DI as DI,
-    DO as DO,
-    AI as AI,
-    AO as AO,
-    NI as NI,
-    PT as PT,
-    DIO as DIO,
-    AIO as AIO
-)
-import wagoplc.read_config as read_config
-from wagoplc.tasks import Tasks, Scheduler
+from wagoplc.controller import AI as AI
+from wagoplc.controller import AIO as AIO
+from wagoplc.controller import AO as AO
 
-def main(tasks_object: Tasks | None = None):
+# All usable interfaces
+from wagoplc.controller import DI as DI
+from wagoplc.controller import DIO as DIO
+from wagoplc.controller import DO as DO
+from wagoplc.controller import NI as NI
+from wagoplc.controller import PT as PT
+from wagoplc.tasks import Scheduler, Task
+
+
+def main(task: Task | None = None, **script_vars):
     """Main entry point to invoke the scheduler.
 
-    tasks_object: a task registrator given from the main script
+    tasks: a task given from the main script
+    vars: variables given from the script as keyword arguments
     """
     sys.path.append(SCRIPT_PATH)
-    tasks, _, plc_obj = read_config.read_config(tasks_object)
-    scheduler = Scheduler(tasks, plc_obj)
+    tasks, iohandler, plc_obj = read_config.read_config(task, **script_vars)
+    scheduler = Scheduler(tasks, iohandler, plc_obj)
     scheduler.run_tasks()

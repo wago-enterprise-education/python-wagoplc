@@ -16,6 +16,7 @@ norm DIN EN 61131-3. They can be imported and used in a PLC program.
 
 import time
 
+
 def _rising_edge(signal: bool, last_signal: bool):
     """Return whether the signal is a rising edge."""
     return signal and not last_signal
@@ -30,7 +31,6 @@ class FB:
 
     def __init__(self):
         """Configure any initial settings."""
-        pass
 
     def __call__(self, *args, **kwds):
         """Do what needs to be done."""
@@ -194,7 +194,7 @@ class TON(TP):
         """
         pt: the delay time
         """
-        return super().__init__(pt=pt)
+        super().__init__(pt=pt)
 
     def __call__(self, start: bool = False, pt: float = 0.0):
         """Start the delay.
@@ -287,7 +287,7 @@ class SR(RS):
     """A SR latch (set dominance)."""
 
     def __init__(self):
-        return super().__init__()
+        super().__init__()
 
     def __call__(self, s: bool = False, r: bool = False) -> None:
         """Set or reset the latch.
@@ -324,7 +324,7 @@ class F_TRIG(R_TRIG):
     """Trigger on a falling flank."""
 
     def __init__(self):
-        return super().__init__()
+        super().__init__()
 
     def __call__(self, clk: bool):
         """Set the output q to True on a falling flank of the input signal.
