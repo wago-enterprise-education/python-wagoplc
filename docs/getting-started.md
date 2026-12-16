@@ -45,27 +45,24 @@ You can keep the rest of the application structure in Python first and add more 
 The following example creates a small cyclic task that reads two digital inputs, updates a counter function block, and writes an analog output:
 
 ```python
-from wagoplc import main, Tasks, DI, AO
+from wagoplc import main, DI, AO
 from wagoplc.fb import CTUD
 
-tasks = Tasks()
+light_barrier_in = DI(1)
+light_barrier_out = DI(2)
+motor = AO(1)
+bottle_counter = CTUD(pv=150)
 
-@tasks.setup
-def setup():
-    light_barrier_in = DI(1)
-    light_barrier_out = DI(2)
-    motor = AO(1)
-    bottle_counter = CTUD(pv=150)
-    return locals()
-
-@tasks.register(name="bottle buffer", cycle_ms=5)
 def bottle_buffer(light_barrier_in, light_barrier_out, bottle_counter: CTUD):
     bottle_counter(cu=light_barrier_in, cd=light_barrier_out)
     motor = 0 if bottle_counter.qu else 5000
     return dict(motor=motor, bottle_counter=bottle_counter)
 
 if __name__ == "__main__":
-    main(tasks)
+    main(
+        Task(name="bottle buffer", cycle_ms=5),
+        **locals()
+)
 ```
 
 Save this as `main.py` in your project folder.
@@ -86,7 +83,7 @@ You can structure applications in two different ways.
 
 ### Script-first
 
-Define I/O, state variables, and task registration directly in Python by using `Tasks`, `setup()`, and `@tasks.register(...)`.
+Define I/O, state variables, and tasks directly in Python and pass them into the `main()` entry point function. 
 
 Use this style when you want:
 

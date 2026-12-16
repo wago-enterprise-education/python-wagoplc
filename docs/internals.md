@@ -16,7 +16,7 @@ The `read_config` module contains the configuration-loading path used by `main()
 
 #### Task management
 
-Task management happens inside the `tasks` module, which contains the `Tasks`, `Task`, and `Scheduler` classes. The scheduler currently focuses on cyclic tasks. It runs until an external interrupt occurs, after which PLC outputs are reset and open file descriptors are closed.
+Task management happens inside the `tasks` module, which contains the `Task` and `Scheduler` classes. The scheduler currently handles cyclic tasks only. It runs until an external interrupt occurs, after which PLC outputs are reset and open file descriptors closed.
 
 #### Standard library
 
