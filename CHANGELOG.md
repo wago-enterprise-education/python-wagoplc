@@ -18,6 +18,10 @@ All changes should be categorized into one of the following types. These are H3 
 
 ## [Unreleased]
 
+### Fixed
+
+- CVE-2026-144304: certifi bundles emSign root CAs with compromised intermediate CA keys
+
 ## [0.1.2] - 2026-12-11
 
 ### Fixed
