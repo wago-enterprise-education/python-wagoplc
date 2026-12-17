@@ -1140,11 +1140,11 @@
 <p>This guide provides you with general information and practical examples to work with the
 <code>python-wagoplc</code> programming library.</p>
 <h2 id="how-application-execution-works">How application execution works<a class="headerlink" href="#how-application-execution-works" title="Permanent link">&para;</a></h2>
-<p>When you start a project with <code>python main.py</code>, the library reads <code>controller.yaml</code>, combines that configuration with any optional <code>Tasks</code> object from the script, selects the controller implementation from <code>itemNumber</code>, and starts the task scheduler.</p>
+<p>When you start a project with <code>python main.py</code>, the library reads <code>controller.yaml</code>, combines that configuration with any optional <code>Task</code> object and variables from the script, selects the controller implementation from <code>itemNumber</code>, and starts the task scheduler.</p>
 <p>From a user perspective, the runtime flow is usually:</p>
 <ol>
 <li>Define controller information and optional mapping in <code>controller.yaml</code>.</li>
-<li>Define task logic in Python, either with <code>Tasks</code> decorators or as plain task functions referenced from YAML.</li>
+<li>Define task logic in Python, either with <code>Task</code> objects or as plain task functions referenced from YAML.</li>
 <li>Start the application with <code>main()</code>.</li>
 <li>Let the scheduler execute cyclic tasks, update state variables, and write the output image back to the controller.</li>
 </ol>
@@ -1182,7 +1182,7 @@ the return value (a dictionary) the output image. To keep track of the internal 
 <p>Three concepts shape most applications built with this library:</p>
 <ul>
 <li><code>controller.yaml</code>: declares the controller model and can also hold I/O mapping, variables, and task metadata.</li>
-<li><code>Tasks</code> and <code>Task</code>: collect setup state and describe the cyclic units of work that should run on the controller.</li>
+<li><code>Task</code>: collect setup state and describe the cyclic units of work that should run on the controller.</li>
 <li><code>Scheduler</code>: executes the registered tasks according to cycle time, priority, and watchdog settings.</li>
 </ul>
 <p>If you need implementation-level details about how these modules interact internally, see <a href="../internals/">Internals</a>.</p>
@@ -1192,33 +1192,19 @@ The full crates are afterwards loaded onto freight trains. To minimize the risk 
 <p>The following steps show how to create the program for this plant using the WAGO PLC <em>751-9301</em>. You can find the whole source code <a href="https://github.com/wago-enterprise-education/python-wagoplc/blob/main/plc-application/main.py">in this script</a>.</p>
 <h4 id="mainpy"><code>main.py</code><a class="headerlink" href="#mainpy" title="Permanent link">&para;</a></h4>
 <p>This script is the centerpiece of the PLC application, written by the programmer. It is directly invoked by the runtime. Thus, it must contain a call to the library's main function.
-Initially, you'll want to define a few variables for later use. To access controller I/O, you can use wrapper classes. Example using an object of the <code>wagoplc.tasks.Tasks</code> class for collection of variables and tasks:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">wagoplc</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span><span class="p">,</span> <span class="n">Tasks</span><span class="p">,</span> <span class="n">DI</span><span class="p">,</span> <span class="n">AO</span>
+Initially, you'll want to define a few variables for later use. To access controller I/O, you can use wrapper classes. Example using script-first configuration:</p>
+<p><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">wagoplc</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span><span class="p">,</span> <span class="n">DI</span><span class="p">,</span> <span class="n">AO</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">wagoplc.fb</span><span class="w"> </span><span class="kn">import</span> <span class="n">CTUD</span>
 
-<span class="n">tasks</span> <span class="o">=</span> <span class="n">Tasks</span><span class="p">()</span>
-
-<span class="nd">@tasks</span><span class="o">.</span><span class="n">setup</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">():</span>
-    <span class="c1"># Bind variable light_barrier_in to digital output 1</span>
-    <span class="n">light_barrier_in</span> <span class="o">=</span> <span class="n">DI</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">light_barrier_out</span> <span class="o">=</span> <span class="n">DI</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-    <span class="n">motor</span> <span class="o">=</span> <span class="n">AO</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-    <span class="c1"># up-counter function block as per IEC 61131-3</span>
-    <span class="n">bottle_counter</span> <span class="o">=</span> <span class="n">CTUD</span><span class="p">(</span><span class="n">pv</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
-
-    <span class="k">return</span> <span class="nb">locals</span><span class="p">()</span>
+<span class="c1"># Bind variable light_barrier_in to digital output 1</span>
+<span class="n">light_barrier_in</span> <span class="o">=</span> <span class="n">DI</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">light_barrier_out</span> <span class="o">=</span> <span class="n">DI</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">motor</span> <span class="o">=</span> <span class="n">AO</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="c1"># up-counter function block as per IEC 61131-3</span>
+<span class="n">bottle_counter</span> <span class="o">=</span> <span class="n">CTUD</span><span class="p">(</span><span class="n">pv</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
 </code></pre></div>
-<p>The <code>return locals()</code> statement creates a dictionary of variable names and values and returns it.
-It is collected by the setup decorator and saved in the <code>Tasks</code> object.</p>
-<p>Now, you write the actual program as a Python function, which represents a PLC task.
-Task-related settings like the name and cycle time can be defined via another decorator:</p>
-<div class="highlight"><pre><span></span><code><span class="nd">@tasks</span><span class="o">.</span><span class="n">register</span><span class="p">(</span>
-        <span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;bottle buffer&quot;</span><span class="p">,</span>
-        <span class="c1"># Cycle time of 5ms</span>
-        <span class="n">cycle_ms</span> <span class="o">=</span> <span class="mi">5</span>
-<span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">bottle_buffer</span><span class="p">(</span><span class="n">light_barrier_in</span><span class="p">,</span> <span class="n">light_barrier_out</span><span class="p">,</span> <span class="n">bottle_counter</span><span class="p">:</span> <span class="n">CTUD</span><span class="p">):</span>
+Now, you write the actual program as a Python function, which represents a PLC task:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">bottle_buffer</span><span class="p">(</span><span class="n">light_barrier_in</span><span class="p">,</span> <span class="n">light_barrier_out</span><span class="p">,</span> <span class="n">bottle_counter</span><span class="p">:</span> <span class="n">CTUD</span><span class="p">):</span>
     <span class="c1"># count up/down if a rising edge of the input variable is registered</span>
     <span class="n">bottle_counter</span><span class="p">(</span><span class="n">cu</span><span class="o">=</span><span class="n">light_barrier_in</span><span class="p">,</span> <span class="n">cd</span><span class="o">=</span><span class="n">light_barrier_out</span><span class="p">)</span>
     <span class="c1"># set to 5 V (5000 mV)</span>
@@ -1232,6 +1218,32 @@ Task-related settings like the name and cycle time can be defined via another de
     <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">motor</span><span class="o">=</span><span class="n">motor</span><span class="p">,</span> <span class="n">bottle_counter</span><span class="o">=</span><span class="n">bottle_counter</span><span class="p">)</span>
 </code></pre></div>
 <p>In the output image, the <code>motor</code> variable is mapped to an analog output and its value is written after every cycle, while the <code>bottle_counter</code> is considered a state variable. It is passed into the task function unchanged before the next cycle and therefore needs to be defined as a parameter.</p>
+<p>Lastly, you invoke the <code>main()</code> entry point in order to pass the task and its variables to the scheduler:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">(</span>
+        <span class="n">Task</span><span class="p">(</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;bottle buffer&quot;</span><span class="p">,</span>
+            <span class="c1"># Cycle time of 5 ms</span>
+            <span class="n">cycle_ms</span> <span class="o">=</span> <span class="mi">5</span>
+        <span class="p">),</span>
+        <span class="o">**</span><span class="nb">locals</span><span class="p">()</span>
+    <span class="p">)</span>
+</code></pre></div>
+<p>The <code>__name__ == "__main__"</code> condition ensures that this function only executes when the script is run directly. This is required so that
+the setup logic can import task functions from <code>main.py</code>.</p>
+<p>The <code>main()</code> function takes an instance of the <code>Task</code> class and an unlimited number of positional arguments as parameters.
+The latter are interpreted as variables. In addition to the name and cycle time, you can define a few more settings in the <code>Task</code> constructor.
+Refer to the <a href="../api/tasks/#class-task">API documentation</a> for more information.
+The <code>**locals()</code> statement takes care that all local variables get passed into the function. You could also do the following:</p>
+<div class="highlight"><pre><span></span><code><span class="n">main</span><span class="p">(</span>
+    <span class="n">Task</span><span class="p">(</span><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;bottle buffer&quot;</span><span class="p">,</span>
+        <span class="n">cycle_ms</span> <span class="o">=</span> <span class="mi">5</span>
+    <span class="p">),</span>
+    <span class="n">light_barrier_in</span> <span class="o">=</span> <span class="n">DI</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span>
+    <span class="n">light_barrier_out</span> <span class="o">=</span> <span class="n">DI</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+    <span class="o">...</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>That way, you wouldn't need to define the variables in the first place.</p>
 <h4 id="controlleryaml"><code>controller.yaml</code><a class="headerlink" href="#controlleryaml" title="Permanent link">&para;</a></h4>
 <p>This file holds the application's configuration. It is required to contain the <code>itemNumber</code> field with the controller's item number. Based on this information, the library selects the correct controller:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">itemNumber</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">751-9301</span>
@@ -1256,7 +1268,7 @@ Task-related settings like the name and cycle time can be defined via another de
 <span class="w">    </span><span class="c1"># Script entry point</span>
 <span class="w">    </span><span class="nt">entry</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">main.bottle_buffer</span>
 <span class="w">    </span><span class="c1"># Cycle time</span>
-<span class="w">    </span><span class="nt">cycle_ms</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">    </span><span class="nt">cycle_ms</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
 <span class="w">    </span><span class="nt">priority</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">sensitivity</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">watchdog_ms</span><span class="p">:</span>

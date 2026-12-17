@@ -1097,19 +1097,7 @@ ensure all parameters are present.</li>
 
             <details class="quote">
               <summary>Source code in <code>src/wagoplc/read_config.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span>
-<span class="normal">44</span>
-<span class="normal">45</span>
-<span class="normal">46</span>
-<span class="normal">47</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">47</span>
 <span class="normal">48</span>
 <span class="normal">49</span>
 <span class="normal">50</span>
@@ -1118,7 +1106,19 @@ ensure all parameters are present.</li>
 <span class="normal">53</span>
 <span class="normal">54</span>
 <span class="normal">55</span>
-<span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_controller</span><span class="p">(</span><span class="n">controller_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Controller</span><span class="p">:</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_controller</span><span class="p">(</span><span class="n">controller_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Controller</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Get controller object by item number.</span>
 
 <span class="sd">    controller_id: item number</span>
@@ -1150,7 +1150,7 @@ ensure all parameters are present.</li>
 
 
 <h3 id="wagoplc.read_config.read_config" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">read_config</span><span class="p">(</span><span class="n">tasks_obj</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">read_config</span><span class="p">(</span><span class="n">task</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">script_vars</span><span class="p">)</span></code>
 
 <a href="#wagoplc.read_config.read_config" class="headerlink" title="Permanent link">&para;</a></h3>
 
@@ -1158,27 +1158,16 @@ ensure all parameters are present.</li>
     <div class="doc doc-contents ">
 
         <p>Read the configuration file.</p>
-<p>:param tasks_obj: Optional Tasks object from the application script
-:return: The tasks, the variable mapping and the controller object.
+<p>:param task: Optional Task object from the application script
+:param script_vars: Variables defined in the script as keyword arguments
+:return: A list tasks, an IOHandler instance and a Controller instance.
 :raise FileNotFoundError: If the configuration file does not exist.
 :raise exceptions.InvalidConfigError: if the configuration does not include the itemNumber field, a function block or a task entry point do not exist, or if there are duplicates in the variable mapping.</p>
 
 
             <details class="quote">
               <summary>Source code in <code>src/wagoplc/read_config.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 58</span>
-<span class="normal"> 59</span>
-<span class="normal"> 60</span>
-<span class="normal"> 61</span>
-<span class="normal"> 62</span>
-<span class="normal"> 63</span>
-<span class="normal"> 64</span>
-<span class="normal"> 65</span>
-<span class="normal"> 66</span>
-<span class="normal"> 67</span>
-<span class="normal"> 68</span>
-<span class="normal"> 69</span>
-<span class="normal"> 70</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 70</span>
 <span class="normal"> 71</span>
 <span class="normal"> 72</span>
 <span class="normal"> 73</span>
@@ -1281,11 +1270,28 @@ ensure all parameters are present.</li>
 <span class="normal">170</span>
 <span class="normal">171</span>
 <span class="normal">172</span>
-<span class="normal">173</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read_config</span><span class="p">(</span><span class="n">tasks_obj</span><span class="p">:</span> <span class="n">Tasks</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Task</span><span class="p">],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">Controller</span><span class="p">]:</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">read_config</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="n">Task</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">script_vars</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Task</span><span class="p">],</span> <span class="n">IOHandler</span><span class="p">,</span> <span class="n">Controller</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Read the configuration file.</span>
 
-<span class="sd">    :param tasks_obj: Optional Tasks object from the application script</span>
-<span class="sd">    :return: The tasks, the variable mapping and the controller object.</span>
+<span class="sd">    :param task: Optional Task object from the application script</span>
+<span class="sd">    :param script_vars: Variables defined in the script as keyword arguments</span>
+<span class="sd">    :return: A list tasks, an IOHandler instance and a Controller instance.</span>
 <span class="sd">    :raise FileNotFoundError: If the configuration file does not exist.</span>
 <span class="sd">    :raise exceptions.InvalidConfigError: if the configuration does not include the itemNumber field, a function block or a task entry point do not exist, or if there are duplicates in the variable mapping.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -1296,6 +1302,8 @@ ensure all parameters are present.</li>
     <span class="k">if</span> <span class="s2">&quot;itemNumber&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">InvalidConfigError</span><span class="p">(</span><span class="s2">&quot;The field &#39;itemNumber&#39; is missing.&quot;</span><span class="p">)</span>
     <span class="n">item_number</span> <span class="o">=</span> <span class="n">config</span><span class="p">[</span><span class="s2">&quot;itemNumber&quot;</span><span class="p">]</span>
+    <span class="n">plc_obj</span> <span class="o">=</span> <span class="n">get_controller</span><span class="p">(</span><span class="n">item_number</span><span class="p">)</span>
+    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Using controller with item number &#39;</span><span class="si">{</span><span class="n">item_number</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
 
     <span class="c1"># Get state variables</span>
     <span class="n">var_mapping</span> <span class="o">=</span> <span class="p">{}</span>
@@ -1356,47 +1364,48 @@ ensure all parameters are present.</li>
                                 <span class="nb">type</span> <span class="o">=</span> <span class="n">INPUT</span> <span class="k">if</span> <span class="n">section_name</span> <span class="o">==</span> <span class="s2">&quot;pii&quot;</span> <span class="k">else</span> <span class="n">OUTPUT</span>
                                 <span class="n">var_mapping</span><span class="p">[</span><span class="n">var</span><span class="p">]</span> <span class="o">=</span> <span class="n">AIO</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">module</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span>
 
-    <span class="c1"># Get task definitions</span>
-    <span class="n">tasks</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="n">plc_obj</span> <span class="o">=</span> <span class="n">get_controller</span><span class="p">(</span><span class="n">item_number</span><span class="p">)</span>
-    <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Using controller with item number &#39;</span><span class="si">{</span><span class="n">item_number</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
-
-    <span class="c1"># Add decorated task</span>
-    <span class="k">if</span> <span class="n">tasks_obj</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">task</span> <span class="o">:=</span> <span class="n">tasks_obj</span><span class="o">.</span><span class="n">task</span><span class="p">:</span>
-            <span class="n">task</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">&quot;plc_obj&quot;</span><span class="p">:</span> <span class="n">plc_obj</span><span class="p">})</span>
-            <span class="n">tasks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Task</span><span class="p">(</span><span class="o">**</span><span class="n">task</span><span class="p">))</span>
-
-    <span class="k">if</span> <span class="s2">&quot;tasks&quot;</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
-        <span class="n">validate_task</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
-        <span class="c1"># Filter out None values</span>
-        <span class="k">for</span> <span class="n">task</span> <span class="ow">in</span> <span class="n">config</span><span class="p">[</span><span class="s2">&quot;tasks&quot;</span><span class="p">]:</span>
-            <span class="c1"># Filter out None values</span>
-            <span class="n">task</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">task</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
-            <span class="n">entry</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">task</span><span class="p">[</span><span class="s2">&quot;entry&quot;</span><span class="p">]</span>
-            <span class="n">module_name</span><span class="p">,</span> <span class="n">func_name</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>
-            <span class="c1"># Get task definitions from config and retrieve the task function</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">module_name</span><span class="p">)</span>
-                <span class="n">task</span><span class="p">[</span><span class="s2">&quot;entry&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">func_name</span><span class="p">)</span>                
-                <span class="n">tasks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Task</span><span class="p">(</span><span class="n">plc_obj</span><span class="p">,</span> <span class="n">var_mapping</span><span class="p">,</span> <span class="o">**</span><span class="n">task</span><span class="p">))</span>
-                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Task &#39;</span><span class="si">{</span><span class="n">task</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&#39; with script entry point &#39;</span><span class="si">{</span><span class="n">entry</span><span class="si">}</span><span class="s2">&#39; registered&quot;</span><span class="p">)</span>
-            <span class="k">except</span> <span class="p">(</span><span class="ne">ModuleNotFoundError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">):</span>
-                <span class="k">raise</span> <span class="n">InvalidConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Function &#39;</span><span class="si">{</span><span class="n">entry</span><span class="si">}</span><span class="s2">&#39; for task &#39;</span><span class="si">{</span><span class="n">task</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&#39; not defined!&quot;</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">tasks_obj</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">var_mapping</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">tasks_obj</span><span class="o">.</span><span class="n">map</span><span class="p">)</span>
+    <span class="c1"># Script vars may overwrite config vars</span>
+    <span class="n">var_mapping</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">script_vars</span><span class="p">)</span>
     <span class="c1"># Catch duplicate I/O mappings</span>
-    <span class="nb">vars</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">var_mapping</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">var_mapping</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
     <span class="n">duplicate_ios</span> <span class="o">=</span> <span class="p">{</span>
         <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">var_mapping</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">IO</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">vars</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">IO</span><span class="p">)</span> <span class="ow">and</span> <span class="n">values</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span>
     <span class="p">}</span>
     <span class="k">if</span> <span class="n">duplicate_ios</span><span class="p">:</span>
         <span class="n">dups_sorted</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">duplicate_ios</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">item</span><span class="p">:</span> <span class="n">item</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
         <span class="k">raise</span> <span class="n">InvalidConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Duplicate I/O mappings in configuration: </span><span class="si">{</span><span class="n">dups_sorted</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">tasks</span><span class="p">,</span> <span class="n">var_mapping</span><span class="p">,</span> <span class="n">plc_obj</span>
+    <span class="n">iohandler</span> <span class="o">=</span> <span class="n">IOHandler</span><span class="p">(</span><span class="n">plc_obj</span><span class="p">,</span> <span class="n">var_mapping</span><span class="p">)</span>
+
+    <span class="c1"># Get task definitions</span>
+    <span class="n">tasks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="c1"># Add script task</span>
+    <span class="k">if</span> <span class="n">task</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">iohandler</span><span class="o">.</span><span class="n">set_task_vars</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+        <span class="n">tasks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Task &#39;</span><span class="si">{</span><span class="n">task</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; with script entry point &#39;</span><span class="si">{</span><span class="n">task</span><span class="o">.</span><span class="n">cycle_func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; registered&quot;</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="s2">&quot;tasks&quot;</span> <span class="ow">in</span> <span class="n">config</span><span class="p">:</span>
+        <span class="n">validate_task</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+        <span class="c1"># Filter out None values</span>
+        <span class="k">for</span> <span class="n">task_config</span> <span class="ow">in</span> <span class="n">config</span><span class="p">[</span><span class="s2">&quot;tasks&quot;</span><span class="p">]:</span>
+            <span class="c1"># Filter out None values</span>
+            <span class="n">task_config</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">task_config</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>
+            <span class="n">entry</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">task_config</span><span class="p">[</span><span class="s2">&quot;entry&quot;</span><span class="p">]</span>
+            <span class="n">module_name</span><span class="p">,</span> <span class="n">func_name</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>
+            <span class="c1"># Get task definitions from config and retrieve the task function</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">module_name</span><span class="p">)</span>
+                <span class="n">task_config</span><span class="p">[</span><span class="s2">&quot;entry&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">func_name</span><span class="p">)</span>
+                <span class="n">task</span> <span class="o">=</span> <span class="n">Task</span><span class="p">(</span><span class="o">**</span><span class="n">task_config</span><span class="p">)</span>
+                <span class="n">iohandler</span><span class="o">.</span><span class="n">set_task_vars</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+                <span class="n">tasks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Task &#39;</span><span class="si">{</span><span class="n">task</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">&#39; with script entry point &#39;</span><span class="si">{</span><span class="n">task</span><span class="o">.</span><span class="n">cycle_func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&#39; registered&quot;</span><span class="p">)</span>
+            <span class="k">except</span> <span class="p">(</span><span class="ne">ModuleNotFoundError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">InvalidConfigError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Function &#39;</span><span class="si">{</span><span class="n">task_config</span><span class="p">[</span><span class="s1">&#39;entry&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&#39; for task &#39;</span><span class="si">{</span><span class="n">task_config</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&#39; not defined!&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">tasks</span><span class="p">,</span> <span class="n">iohandler</span><span class="p">,</span> <span class="n">plc_obj</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -1419,28 +1428,28 @@ ensure all parameters are present.</li>
 
             <details class="quote">
               <summary>Source code in <code>src/wagoplc/read_config.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">175</span>
-<span class="normal">176</span>
-<span class="normal">177</span>
-<span class="normal">178</span>
-<span class="normal">179</span>
-<span class="normal">180</span>
-<span class="normal">181</span>
-<span class="normal">182</span>
-<span class="normal">183</span>
-<span class="normal">184</span>
-<span class="normal">185</span>
-<span class="normal">186</span>
-<span class="normal">187</span>
-<span class="normal">188</span>
-<span class="normal">189</span>
-<span class="normal">190</span>
-<span class="normal">191</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">191</span>
 <span class="normal">192</span>
 <span class="normal">193</span>
 <span class="normal">194</span>
 <span class="normal">195</span>
-<span class="normal">196</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">validate_task</span><span class="p">(</span><span class="n">config</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">validate_task</span><span class="p">(</span><span class="n">config</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="s2">&quot;Validate task schema.&quot;</span>
 
     <span class="n">ENTRY_REGEX</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">&#39;^[A-Za-z_][A-Za-z0-9_]*\.[A-Za-z_][A-Za-z0-9_]*$&#39;</span>

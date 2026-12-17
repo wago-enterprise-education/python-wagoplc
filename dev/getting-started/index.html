@@ -1297,27 +1297,24 @@
 <p>You can keep the rest of the application structure in Python first and add more YAML configuration later.</p>
 <h2 id="first-application">First application<a class="headerlink" href="#first-application" title="Permanent link">&para;</a></h2>
 <p>The following example creates a small cyclic task that reads two digital inputs, updates a counter function block, and writes an analog output:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">wagoplc</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span><span class="p">,</span> <span class="n">Tasks</span><span class="p">,</span> <span class="n">DI</span><span class="p">,</span> <span class="n">AO</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">wagoplc</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span><span class="p">,</span> <span class="n">DI</span><span class="p">,</span> <span class="n">AO</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">wagoplc.fb</span><span class="w"> </span><span class="kn">import</span> <span class="n">CTUD</span>
 
-<span class="n">tasks</span> <span class="o">=</span> <span class="n">Tasks</span><span class="p">()</span>
+<span class="n">light_barrier_in</span> <span class="o">=</span> <span class="n">DI</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">light_barrier_out</span> <span class="o">=</span> <span class="n">DI</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">motor</span> <span class="o">=</span> <span class="n">AO</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">bottle_counter</span> <span class="o">=</span> <span class="n">CTUD</span><span class="p">(</span><span class="n">pv</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
 
-<span class="nd">@tasks</span><span class="o">.</span><span class="n">setup</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">():</span>
-    <span class="n">light_barrier_in</span> <span class="o">=</span> <span class="n">DI</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">light_barrier_out</span> <span class="o">=</span> <span class="n">DI</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-    <span class="n">motor</span> <span class="o">=</span> <span class="n">AO</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-    <span class="n">bottle_counter</span> <span class="o">=</span> <span class="n">CTUD</span><span class="p">(</span><span class="n">pv</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
-    <span class="k">return</span> <span class="nb">locals</span><span class="p">()</span>
-
-<span class="nd">@tasks</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;bottle buffer&quot;</span><span class="p">,</span> <span class="n">cycle_ms</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">bottle_buffer</span><span class="p">(</span><span class="n">light_barrier_in</span><span class="p">,</span> <span class="n">light_barrier_out</span><span class="p">,</span> <span class="n">bottle_counter</span><span class="p">:</span> <span class="n">CTUD</span><span class="p">):</span>
     <span class="n">bottle_counter</span><span class="p">(</span><span class="n">cu</span><span class="o">=</span><span class="n">light_barrier_in</span><span class="p">,</span> <span class="n">cd</span><span class="o">=</span><span class="n">light_barrier_out</span><span class="p">)</span>
     <span class="n">motor</span> <span class="o">=</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">bottle_counter</span><span class="o">.</span><span class="n">qu</span> <span class="k">else</span> <span class="mi">5000</span>
     <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">motor</span><span class="o">=</span><span class="n">motor</span><span class="p">,</span> <span class="n">bottle_counter</span><span class="o">=</span><span class="n">bottle_counter</span><span class="p">)</span>
 
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-    <span class="n">main</span><span class="p">(</span><span class="n">tasks</span><span class="p">)</span>
+    <span class="n">main</span><span class="p">(</span>
+        <span class="n">Task</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;bottle buffer&quot;</span><span class="p">,</span> <span class="n">cycle_ms</span><span class="o">=</span><span class="mi">5</span><span class="p">),</span>
+        <span class="o">**</span><span class="nb">locals</span><span class="p">()</span>
+<span class="p">)</span>
 </code></pre></div>
 <p>Save this as <code>main.py</code> in your project folder.</p>
 <h2 id="run-the-script">Run the script<a class="headerlink" href="#run-the-script" title="Permanent link">&para;</a></h2>
@@ -1328,7 +1325,7 @@
 <h2 id="two-configuration-approaches">Two configuration approaches<a class="headerlink" href="#two-configuration-approaches" title="Permanent link">&para;</a></h2>
 <p>You can structure applications in two different ways.</p>
 <h3 id="script-first">Script-first<a class="headerlink" href="#script-first" title="Permanent link">&para;</a></h3>
-<p>Define I/O, state variables, and task registration directly in Python by using <code>Tasks</code>, <code>setup()</code>, and <code>@tasks.register(...)</code>.</p>
+<p>Define I/O, state variables, and tasks directly in Python and pass them into the <code>main()</code> entry point function. </p>
 <p>Use this style when you want:</p>
 <ul>
 <li>the full application structure close to the Python code</li>
