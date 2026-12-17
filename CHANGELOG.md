@@ -18,6 +18,15 @@ All changes should be categorized into one of the following types. These are H3 
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-17
+
+### Fixed
+
+- CVE-2026-144304: certifi bundles emSign root CAs with compromised intermediate CA keys
+- CVE-2026-97689: urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory
+- CVE-2026-97687: urllib3: HTTPS proxy TLS configuration may be ignored or overridden
+- CVE-2026-97688: urllib3: Chunked Deflate streaming can enter an infinite loop
+
 ## [0.1.2] - 2026-12-11
 
 ### Fixed
